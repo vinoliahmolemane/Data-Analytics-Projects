@@ -1,76 +1,84 @@
-# Advanced Business Intelligence Dashboard in Excel
+# Sales Dashboard in Excel
 
-A capstone project that turns raw sales, customer, finance and operations data into a cleaned dataset, calculated metrics, PivotTables and an interactive dashboard, all built in Microsoft Excel.
+A project where I took messy sales data and turned it into a clear Excel dashboard. It shows how much the business sells, how much profit it makes, who the best customers are, and how well deliveries are going.
 
-## Business question
+## What this project answers
 
-Is the business making money, who are the key customers, and where are the problems in sales, delivery and returns?
+- Is the business making money?
+- Who are the best customers?
+- Where are the problems with sales, delivery and returns?
 
-## Dataset
+## The data
 
-The workbook combines five sources:
+I used five sets of data:
 
-| Sheet | Contents |
+| Sheet | What it has |
 |---|---|
-| `Sales_All` | 90 orders across three quarters (OrderID, date, region, customer, product, quantity, unit price) |
-| `Product_List` | 6 products with category, unit price, unit cost and discount |
+| `Sales_All` | 90 orders (date, region, customer, product, quantity, price) |
+| `Product_List` | 6 products with their category, price, cost and discount |
 | `Customer_List` | 28 customers with names, emails and region |
-| `Finance_Data` | Monthly overheads, salaries and other expenses (Jan to Sep 2025) |
-| `Operations_Data` | Delivery days and return rate per order |
+| `Finance_Data` | Monthly overheads, salaries and other expenses |
+| `Operations_Data` | Delivery days and return rate for each order |
 
-The data is sample data supplied for training.
+This is practice data from my training course.
 
-## What I built
+## What I did
 
-**Data preparation**
-- Combined quarterly sales into one sheet with no duplicate orders and dates in `DD/MM/YYYY` format
-- Cleaned customer names with `PROPER()` and extracted email domains with `RIGHT` and `FIND`
-- Flagged duplicate customers with conditional formatting
-- Joined product, finance and operations data to every order using `XLOOKUP`
+**1. Cleaned the data**
+- Put all sales into one sheet and removed repeated orders
+- Made all dates look like DD/MM/YYYY
+- Fixed customer names so they all look the same
+- Pulled the email domain out of each email address
+- Highlighted repeated customers
+- Joined product, finance and delivery details to each order
 
-**Calculations**
-- Revenue, Discounted Revenue, Allocated Overhead and Profit per order
-- Customer classification (VIP, Regular, Low Value) using `IFS`
-- `INDEX`/`MATCH` lookups and a dynamic named range using `OFFSET`
-- Dynamic arrays: `UNIQUE`, `COUNTIF`, `AVERAGEIF`, and `TEXTJOIN` to list each customer's products
+**2. Did the calculations**
+- Worked out revenue, discounted revenue and profit for each order
+- Shared the monthly overheads across the orders
+- Sorted customers into VIP, Regular and Low Value
+- Used lookup formulas to find product details
+- Made a list of products each customer bought
 
-**Data management**
-- Data validation drop-downs for region and product category
+**3. Made it easy to use**
+- Added drop-down lists for region and product category
 
-**Analysis and visuals**
-- PivotTables for revenue and profit by region, profit by category, customer classification, average delivery days and top 5 products
-- Region and category slicers and a date timeline
-- Combo chart (revenue and profit margin), Pareto chart (80/20 rule for products) and an expenses chart
-- Dashboard with four KPIs: total revenue, total profit, top customer and on-time delivery %
+**4. Analysed and showed the results**
+- Built PivotTables for revenue, profit, customer types, delivery time and top 5 products
+- Added slicers and a timeline to filter by region, category and date
+- Made charts, including a Pareto chart (the 80/20 rule)
+- Built a dashboard with four main numbers: total revenue, total profit, top customer and on-time delivery
 
-## Key results
+## Main results
 
-| Metric | Value |
+| What | Result |
 |---|---|
 | Total revenue | R441,262 |
 | Total profit | -R12,027 |
 | Top customer | Customer 1017 (R38,912) |
-| On-time delivery | about 59% (5 days or fewer) |
+| On-time delivery | About 59% (5 days or less) |
 
-## Insights
+## What I found
 
-- **Profit is negative.** Overheads (R307,026) take up about 70% of revenue.
-- **Some products lose money on every sale.** Headphones (price R106, cost R323) and Monitors (price R396, cost R463) are priced below cost. This should be checked against the source data.
-- **No customer qualifies as VIP.** The highest customer revenue is R38,912, below the R50,000 threshold.
-- **Delivery is the weak spot.** Only about 59% of orders arrive within 5 days.
+- **The business made a loss.** Overheads were R307,026, which is about 70% of revenue.
+- **Some products lose money.** Headphones cost R323 but sell for R106. Monitors cost R463 but sell for R396.
+- **There are no VIP customers.** The biggest customer spent R38,912, which is less than the R50,000 needed.
+- **Deliveries are slow.** Only about 59% of orders arrive within 5 days.
 
-## Tools and skills
+## Skills I used
 
-Excel, PivotTables, slicers and timelines, conditional formatting, data validation, XLOOKUP, INDEX/MATCH, IFS, dynamic arrays, named ranges, charts and dashboard design.
+Excel, PivotTables, slicers, conditional formatting, data validation, XLOOKUP, INDEX/MATCH, IFS, charts and dashboard design.
 
-## Known limitations
+## What is not finished
 
-- The Return Rate % calculated field, a map chart and the macro and what-if extras are not included in this version.
-- The workbook is available on request.
+- A return rate calculation in the PivotTable
+- A map chart
+- Macros and what-if analysis (these were optional)
 
-## Author
+The Excel file is available if you ask me.
 
-**Masi Vinoliah Molemane**
+## About me
+
+**Vinoliah Molemane**
 Business Intelligence and Strategic Business Analysis | South Africa
 
 [LinkedIn](https://www.linkedin.com/in/masi-vinoliah-molemane-b14541243/) | [GitHub](https://github.com/vinoliahmolemane)
