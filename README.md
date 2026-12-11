@@ -1,82 +1,75 @@
-# Sales Dashboard in Excel
 
-A project where I took messy sales data and turned it into a clear Excel dashboard. It shows how much the business sells, how much profit it makes, who the best customers are, and how well deliveries are going.
+# Advanced Business Intelligence Dashboard in Excel
 
-## What this project answers
+A capstone project that turns raw sales, customer, finance and operations data into clean, usable information and an interactive dashboard, all built in Microsoft Excel.
 
-- Is the business making money?
-- Who are the best customers?
-- Where are the problems with sales, delivery and returns?
+## Business question
 
-## The data
+Is the business making money, who are its key customers, and where are the problems in sales, delivery and returns?
 
-I used five sets of data:
+## Dataset
 
-| Sheet | What it has |
+The workbook combines five sources:
+
+| Sheet | Contents |
 |---|---|
-| `Sales_All` | 90 orders (date, region, customer, product, quantity, price) |
-| `Product_List` | 6 products with their category, price, cost and discount |
+| `Sales_All` | 90 orders across three quarters (order ID, date, region, customer, product, quantity, unit price) |
+| `Product_List` | 6 products with category, unit price, unit cost and discount |
 | `Customer_List` | 28 customers with names, emails and region |
-| `Finance_Data` | Monthly overheads, salaries and other expenses |
+| `Finance_Data` | Monthly overheads, salaries and other expenses (January to September 2025) |
 | `Operations_Data` | Delivery days and return rate for each order |
 
-This is practice data from my training course.
+The data is sample data provided for training.
 
-## What I did
+## What I built
 
-**1. Cleaned the data**
-- Put all sales into one sheet and removed repeated orders
-- Made all dates look like DD/MM/YYYY
-- Fixed customer names so they all look the same
-- Pulled the email domain out of each email address
-- Highlighted repeated customers
-- Joined product, finance and delivery details to each order
+**Data preparation**
+- Combined the quarterly sales into one sheet, removed duplicate orders and set dates to `DD/MM/YYYY`
+- Standardised customer names with `PROPER()` and extracted email domains with `RIGHT` and `FIND`
+- Flagged duplicate customers using conditional formatting
+- Added product, finance and operations details to every order using `XLOOKUP`
 
-**2. Did the calculations**
-- Worked out revenue, discounted revenue and profit for each order
-- Shared the monthly overheads across the orders
-- Sorted customers into VIP, Regular and Low Value
-- Used lookup formulas to find product details
-- Made a list of products each customer bought
+**Calculations**
+- Calculated revenue, discounted revenue, allocated overhead and profit for each order
+- Classified customers as VIP, Regular or Low Value using `IFS`
+- Used `INDEX`/`MATCH` lookups and a dynamic named range created with `OFFSET`
+- Used dynamic arrays (`UNIQUE`, `COUNTIF`, `AVERAGEIF`) and `TEXTJOIN` to list the products each customer bought
 
-**3. Made it easy to use**
-- Added drop-down lists for region and product category
+**Data management**
+- Added data validation drop-down lists for region and product category
 
-**4. Analysed and showed the results**
-- Built PivotTables for revenue, profit, customer types, delivery time and top 5 products
-- Added slicers and a timeline to filter by region, category and date
-- Made charts, including a Pareto chart (the 80/20 rule)
-- Built a dashboard with four main numbers: total revenue, total profit, top customer and on-time delivery
+**Analysis and visuals**
+- Built PivotTables for revenue and profit by region, profit by category, customer classification, average delivery days and top 5 products
+- Added region and category slicers and a date timeline
+- Created a combo chart (revenue and profit margin), a Pareto chart (80/20 rule for products) and an expenses chart
+- Built a dashboard with four key figures: total revenue, total profit, top customer and on-time delivery %
 
-## Main results
+## Key results
 
-| What | Result |
+| Metric | Value |
 |---|---|
 | Total revenue | R441,262 |
 | Total profit | -R12,027 |
 | Top customer | Customer 1017 (R38,912) |
-| On-time delivery | About 59% (5 days or less) |
+| On-time delivery | About 59% (5 days or fewer) |
 
-## What I found
+## Insights
 
-- **The business made a loss.** Overheads were R307,026, which is about 70% of revenue.
-- **Some products lose money.** Headphones cost R323 but sell for R106. Monitors cost R463 but sell for R396.
-- **There are no VIP customers.** The biggest customer spent R38,912, which is less than the R50,000 needed.
-- **Deliveries are slow.** Only about 59% of orders arrive within 5 days.
+- **The business made a loss.** Overheads (R307,026) account for about 70% of revenue.
+- **Some products sell below cost.** Headphones (price R106, cost R323) and Monitors (price R396, cost R463) lose money on every sale. These figures should be checked against the source data.
+- **No customer qualifies as VIP.** The highest-spending customer spent R38,912, which is below the R50,000 threshold.
+- **Delivery needs improvement.** Only about 59% of orders arrive within 5 days.
 
-## Skills I used
+## Tools and skills
 
-Excel, PivotTables, slicers, conditional formatting, data validation, XLOOKUP, INDEX/MATCH, IFS, charts and dashboard design.
+Excel, PivotTables, slicers and timelines, conditional formatting, data validation, XLOOKUP, INDEX/MATCH, IFS, dynamic arrays, named ranges, charts and dashboard design.
 
-## What is not finished
+## Known limitations
 
-- A return rate calculation in the PivotTable
-- A map chart
-- Macros and what-if analysis (these were optional)
+- This version does not include a Return Rate % calculated field, a map chart, or the optional macro and what-if extras.
+- The workbook is available on request.
 
-The Excel file is available if you ask me.
-
-## About me
+## Author
 
 **Vinoliah Molemane**
 Business Intelligence and Strategic Business Analysis | South Africa
